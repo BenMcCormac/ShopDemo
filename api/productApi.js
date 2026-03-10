@@ -63,9 +63,24 @@ async function deleteProduct(id) {
   return true;
 }
 
+// Moves product to the basket. Returns parsed JSON response when available; throws on non-OK responses.
+async function addProduct(id, body) {
+  const res = await fetch(`${BASE_URL}/product/${id}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Server: ${res.status} ${text}`);
+  }
+  return res.json ? await res.json().catch(() => null) : null;
+}
+
 export default {
   getProducts,
   createProduct,
   updateProduct,
   deleteProduct,
+  addProduct,
 };

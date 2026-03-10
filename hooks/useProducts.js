@@ -70,6 +70,15 @@ export default function useProducts() {
     }
   }
 
+  async function addProduct(id){
+    setLoading(true);
+    try{
+      await productApi.addProduct(id);
+    }finally{
+      setLoading(false);
+    }
+  }
+
   return {
     products,
     loading,
